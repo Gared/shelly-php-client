@@ -1,7 +1,7 @@
 {
   "name": "gared/shelly-php-client",
   "type": "library",
-  "description": "Client to access HTTP API of shelly devices",
+  "description": "Client to access HTTP/RPC API of shelly devices",
   "license": "MIT",
   "authors": [
     {
@@ -21,18 +21,18 @@
     }
   },
   "require": {
-    "php": ">=8.1",
+    "php": ">=8.3",
     "ext-json": "*",
-    "guzzlehttp/guzzle": "^7.2",
-    "symfony/serializer": "^5.2|^6.0|^7.0",
-    "symfony/property-access": "^5.2|^6.0|^7.0",
-    "symfony/property-info": "^5.2|^6.0|^7.0",
-    "phpdocumentor/reflection-docblock": "^5.2"
+    "guzzlehttp/guzzle": "^7.2|^8.0",
+    "symfony/serializer": "^5.4|^6.4|^7.4|^8.0",
+    "symfony/property-access": "^5.4|^6.4|^7.4|^8.0",
+    "symfony/property-info": "^5.4|^6.4|^7.4|^8.0",
+    "phpdocumentor/reflection-docblock": "^5.2|^6.0"
   },
   "require-dev": {
     "phpunit/phpunit": "^10.5.0",
-    "phpstan/phpstan": "^1.0",
-    "phpstan/phpstan-phpunit": "^1.0",
-    "phpstan/phpstan-strict-rules": "^1.0"
+    "phpstan/phpstan": "^2.0",
+    "phpstan/phpstan-phpunit": "^2.0",
+    "phpstan/phpstan-strict-rules": "^2.0"
   }
 }
