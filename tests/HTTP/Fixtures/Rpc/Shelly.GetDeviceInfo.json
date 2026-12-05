@@ -1,0 +1,16 @@
+{
+  "id": 1,
+  "src": "shellyexampleg3-aabbccddeeff",
+  "dst": "shelly-php-client",
+  "result": {
+    "id": "shellyexampleg3-aabbccddeeff",
+    "mac": "AABBCCDDEEFF",
+    "model": "S3PL-00112EU",
+    "gen": 3,
+    "fw_id": "20240101-120000/1.0.0-example",
+    "ver": "1.0.0",
+    "app": "PlugSG3",
+    "auth_en": false,
+    "auth_domain": null
+  }
+}

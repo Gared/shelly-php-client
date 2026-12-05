@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "src": "shellyexampleg3-aabbccddeeff",
+  "dst": "shelly-php-client",
+  "result": {
+    "id": 0,
+    "name": null,
+    "initial_state": "restore_last",
+    "auto_on": true,
+    "auto_on_delay": 30,
+    "auto_off": false,
+    "auto_off_delay": 60
+  }
+}

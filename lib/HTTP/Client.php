@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ShellyClient\HTTP;
 
-use GuzzleHttp\ClientInterface;
+use GuzzleHttp\ClientInterface as GuzzleClientInterface;
 use GuzzleHttp\RequestOptions;
 use ShellyClient\Model\Request\SettingsActionsRequest;
 use ShellyClient\Model\Request\SettingsLightRequest;
@@ -27,22 +27,20 @@ use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
 use Symfony\Component\Serializer\Serializer;
 use Symfony\Component\Serializer\SerializerInterface;
 
-class Client
+readonly class Client implements ClientInterface
 {
-    private ClientInterface $httpClient;
-    private string $baseUrl;
-    private ?string $deviceName;
+    private GuzzleClientInterface $httpClient;
 
     /**
      * @param string $baseUrl Base url used for requests e.g. http://192.168.1.10
      * @param string|null $deviceName Optional name for this device
-     * @param ClientInterface|null $client Optional Client object used to do requests
+     * @param GuzzleClientInterface|null $client Optional Client object used to do requests
      */
-    public function __construct(string $baseUrl, string $deviceName = null, ClientInterface $client = null)
-    {
-        $this->baseUrl = $baseUrl;
-        $this->deviceName = $deviceName;
-
+    public function __construct(
+        private string $baseUrl,
+        private ?string $deviceName = null,
+        ?GuzzleClientInterface $client = null,
+    ) {
         if ($client === null) {
             $this->httpClient = $this->createDefaultHttpClient();
         } else {
@@ -50,7 +48,7 @@ class Client
         }
     }
 
-    public function getHttpClient(): ClientInterface
+    public function getHttpClient(): GuzzleClientInterface
     {
         return $this->httpClient;
     }
@@ -97,7 +95,7 @@ class Client
         return $requestService->getResponseSerialized();
     }
 
-    protected function createDefaultHttpClient(): ClientInterface
+    protected function createDefaultHttpClient(): GuzzleClientInterface
     {
         return new \GuzzleHttp\Client([
             'base_uri' => $this->baseUrl,

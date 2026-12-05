@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ShellyClient\Model\Request;
 
-use ShellyClient\Model\Response\SettingsLightResponse;
+use ShellyClient\Model\Response\SettingsActionsResponse;
 
 class SettingsActionsRequest extends RequestAbstract implements RequestInterface
 {
@@ -75,6 +75,6 @@ class SettingsActionsRequest extends RequestAbstract implements RequestInterface
 
     public function getResponseClass(): string
     {
-        return SettingsLightResponse::class;
+        return SettingsActionsResponse::class;
     }
 }
