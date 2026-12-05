@@ -153,7 +153,9 @@ class RpcClientTest extends TestCase
     private function createClient(array $responses, array &$history, bool $httpErrors = true): RpcClient
     {
         $stack = HandlerStack::create(new MockHandler($responses));
-        $stack->push(Middleware::history($history));
+        // Guzzle's history parameter also permits ArrayAccess, but this helper requires an array.
+        $container = &$history;
+        $stack->push(Middleware::history($container));
         $http = new Client([
             'base_uri' => 'http://device.local',
             'handler' => $stack,
