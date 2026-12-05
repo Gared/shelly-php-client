@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "src": "shellyexampleg3-aabbccddeeff",
+  "dst": "shelly-php-client",
+  "result": {
+    "id": 0,
+    "source": "timer",
+    "output": true,
+    "brightness": 55,
+    "timer_started_at": 1650035200.6,
+    "timer_duration": 60
+  }
+}

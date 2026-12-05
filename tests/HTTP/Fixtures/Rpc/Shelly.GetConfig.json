@@ -1,0 +1,21 @@
+{
+  "id": 1,
+  "src": "shellyexampleg3-aabbccddeeff",
+  "dst": "shelly-php-client",
+  "result": {
+    "sys": {
+      "device": {"name": "Office plug", "mac": "AABBCCDDEEFF"},
+      "location": {"tz": "Europe/Berlin", "lat": 52.52, "lon": 13.405}
+    },
+    "switch:0": {
+      "id": 0,
+      "name": null,
+      "initial_state": "restore_last",
+      "auto_on": false,
+      "auto_on_delay": 60,
+      "auto_off": false,
+      "auto_off_delay": 60,
+      "power_limit": 2500
+    }
+  }
+}

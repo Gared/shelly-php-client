@@ -7,4 +7,4 @@ parameters:
 	paths:
 		- lib
 		- tests
-	phpVersion: 80100
+	phpVersion: 80300

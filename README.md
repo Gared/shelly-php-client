@@ -116,9 +116,38 @@ $plug = new \ShellyClient\HTTP\RpcClient('http://192.168.1.10', $http);
 ```
 
 When injecting a client, configure its `base_uri` and timeouts on that client.
-Some Gen 2+ devices also provide compatibility endpoints such as `/relay`,
-but their availability and fields depend on the device and firmware. See the
-[Shelly Switch documentation](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Switch/).
+
+The `ClientInterface` methods use Gen 2+ RPC methods:
+
+| Method | RPC methods |
+| --- | --- |
+| `getStatus` | `Shelly.GetStatus` |
+| `getSettings` | `Shelly.GetConfig`, `Shelly.GetStatus`, `Shelly.GetDeviceInfo`, optionally `Switch.SetConfig` |
+| `getMeter` | `Shelly.GetStatus` (metered switch, light or PM1 component) |
+| `getRelay` | `Switch.GetStatus`, optionally `Switch.Set` or `Switch.Toggle` |
+| `getLight` | `Light.GetStatus`, optionally `Light.Set` or `Light.Toggle` |
+| `getSettingsLight` | `Light.GetConfig`, `Light.GetStatus`, optionally `Light.SetConfig`, `Light.Set` or `Light.Toggle` |
+| `getActions` | `Webhook.List` |
+
+These methods map available RPC fields to the existing Gen 1 response models.
+Fields with no equivalent or missing from a device are left uninitialized;
+their legacy getters throw a PHP `Error` when accessed. Meter totals and
+per-minute counters are converted to Gen 1 watt-minute units; totals are
+rounded to the nearest watt-minute. The meter index is the component ID and
+must identify exactly one metered switch, light or PM1 component.
+
+Legacy settings writes other than `max_power`, webhook writes and filters, and
+light color, effects and reset parameters are not supported and throw
+`InvalidArgumentException`. A `max_power` write is supported only when the
+device has exactly one switch with a `power_limit`.
+Light auto-on/off delays, brightness and on/off/toggle commands are supported.
+Relay timers require an on/off command; RPC cannot combine a timer with toggle.
+Light toggle plus brightness requires two RPC commands, so it is not atomic.
+The action response represents only the legacy input-on, switch-on and
+switch-off events; multiple webhooks for one of those events cannot fit its
+legacy shape and raise an exception. Other webhook events are not represented.
+Device capabilities and RPC availability vary by model and firmware; see the
+[Shelly RPC documentation](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Shelly/).
 
 ## Supported APIs
 | API                | Code                          |

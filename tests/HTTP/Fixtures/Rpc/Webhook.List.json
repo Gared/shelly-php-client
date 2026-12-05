@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "src": "shellyexampleg3-aabbccddeeff",
+  "dst": "shelly-php-client",
+  "result": {
+    "rev": 4,
+    "hooks": [
+      {
+        "id": 7,
+        "cid": 0,
+        "event": "switch.on",
+        "enable": true,
+        "name": "Notify on",
+        "urls": ["http://example.test/on"]
+      },
+      {
+        "id": 8,
+        "cid": 0,
+        "event": "switch.off",
+        "enable": false,
+        "name": "Notify off",
+        "urls": ["http://example.test/off"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "src": "shellyexampleg3-aabbccddeeff",
+  "dst": "shelly-php-client",
+  "result": {
+    "id": 0,
+    "source": "http",
+    "output": true,
+    "apower": 12.5,
+    "voltage": 230.1,
+    "current": 0.054,
+    "aenergy": {"total": 123.4, "by_minute": [1000, 500, 0], "minute_ts": 1650035160}
+  }
+}

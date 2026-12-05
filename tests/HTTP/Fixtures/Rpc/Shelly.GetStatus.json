@@ -1,0 +1,31 @@
+{
+  "id": 1,
+  "src": "shellyexampleg3-aabbccddeeff",
+  "dst": "shelly-php-client",
+  "result": {
+    "sys": {
+      "mac": "AABBCCDDEEFF",
+      "time": "16:06",
+      "unixtime": 1650035219,
+      "uptime": 11081,
+      "ram_size": 254744,
+      "ram_free": 151560,
+      "fs_size": 458752,
+      "fs_free": 180224,
+      "available_updates": {}
+    },
+    "switch:0": {
+      "id": 0,
+      "source": "http",
+      "output": true,
+      "apower": 12.5,
+      "voltage": 230.1,
+      "current": 0.054,
+      "aenergy": {
+        "total": 123.4,
+        "by_minute": [1000, 500, 0],
+        "minute_ts": 1650035160
+      }
+    }
+  }
+}
